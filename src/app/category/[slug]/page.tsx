@@ -1,0 +1,61 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import AdUnit from "@/components/AdUnit";
+import CategoryFilterClient from "@/components/CategoryFilterClient";
+import { getPostsByCategory } from "@/lib/posts";
+import { CATEGORIES } from "@/lib/site";
+
+export function generateStaticParams() {
+  return CATEGORIES.map((cat) => ({ slug: cat.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const cat = CATEGORIES.find((c) => c.slug === slug);
+  if (!cat) return { title: "Category" };
+  return {
+    title: `${cat.name} Opportunities`,
+    description: cat.description,
+  };
+}
+
+export default async function CategoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const cat = CATEGORIES.find((c) => c.slug === slug);
+  if (!cat) notFound();
+
+  const posts = getPostsByCategory(slug);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="mb-8">
+        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#F7F5FA] text-[#4C2A85] mb-2">
+          Category
+        </span>
+        <h1 className="text-3xl font-extrabold text-[#301A55] tracking-tight">
+          {cat.name} Opportunities
+        </h1>
+        <p className="text-slate-600 mt-1 max-w-2xl">{cat.description}</p>
+      </div>
+
+      <AdUnit ezoicId={105} />
+
+      <Suspense
+        fallback={
+          <div className="text-sm text-slate-500">Loading opportunities...</div>
+        }
+      >
+        <CategoryFilterClient posts={posts} activeCategory={slug} />
+      </Suspense>
+    </div>
+  );
+}

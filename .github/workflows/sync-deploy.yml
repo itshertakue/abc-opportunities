@@ -1,0 +1,79 @@
+name: ABC Opportunities – Auto Sync & Deploy
+
+on:
+  # Run every 30 minutes automatically
+  schedule:
+    - cron: "*/30 * * * *"
+
+  # Also allow manual trigger from GitHub UI
+  workflow_dispatch:
+
+  # Also trigger instantly via webhook (from WordPress plugin or Zapier)
+  repository_dispatch:
+    types: [abc-new-post]
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # needed to commit posts.json back to repo
+
+    steps:
+      # 1. Check out the repo
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 2. Set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      # 3. Fetch new posts from ApplyNow.co.zw and update posts.json
+      - name: Sync new posts for ABC Opportunities
+        id: sync
+        run: node scripts/sync-posts.mjs
+        env:
+          APPLYNOW_API: "https://applynow.co.zw/wp-json/wp/v2"
+
+      # 4. Commit updated posts.json back to repo (only if changed)
+      - name: Commit updated posts.json
+        run: |
+          git config user.name "ABC Opportunities Bot"
+          git config user.email "sync@abcopportunities.com"
+          git add src/data/posts.json
+          if git diff --cached --quiet; then
+            echo "No new posts — skipping commit."
+            echo "CHANGED=false" >> $GITHUB_ENV
+          else
+            git commit -m "chore: sync new opportunity listings to ABC Opportunities"
+            git push
+            echo "CHANGED=true" >> $GITHUB_ENV
+            echo "Committed updated posts.json"
+          fi
+
+      # 5. Install dependencies
+      - name: Install dependencies
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm ci
+
+      # 6. Build the static Next.js site
+      - name: Build site
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm run build
+        env:
+          NEXT_PUBLIC_ADSENSE_CLIENT: ${{ secrets.ADSENSE_CLIENT }}
+
+      # 7. Deploy to Firebase Hosting
+      - name: Deploy to Firebase Hosting
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: abcopportunities-3751a
+          channelId: live

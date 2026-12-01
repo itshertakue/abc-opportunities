@@ -1,0 +1,39 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import AdUnit from "@/components/AdUnit";
+import CategoryFilterClient from "@/components/CategoryFilterClient";
+import { getAllPosts } from "@/lib/posts";
+
+export const metadata: Metadata = {
+  title: "All Opportunities",
+  description:
+    "Browse the latest remote jobs, Zimbabwe vacancies, fellowships, internships, and scholarships.",
+};
+
+export default function BlogIndexPage() {
+  const posts = getAllPosts();
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="mb-8">
+        <h1 className="text-3xl font-extrabold text-[#301A55] tracking-tight">
+          All Opportunities
+        </h1>
+        <p className="text-slate-600 mt-1">
+          Search and filter {posts.length} newly posted jobs, fellowships, and
+          scholarships.
+        </p>
+      </div>
+
+      <AdUnit ezoicId={105} />
+
+      <Suspense
+        fallback={
+          <div className="text-sm text-slate-500">Loading opportunities...</div>
+        }
+      >
+        <CategoryFilterClient posts={posts} />
+      </Suspense>
+    </div>
+  );
+}

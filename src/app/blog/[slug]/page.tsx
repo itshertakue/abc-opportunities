@@ -1,0 +1,162 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Calendar, Tag } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
+import OpportunityCard from "@/components/OpportunityCard";
+import {
+  formatPostDate,
+  getAllPosts,
+  getPostBySlug,
+  getRelatedPosts,
+} from "@/lib/posts";
+
+export function generateStaticParams() {
+  return getAllPosts().map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) return { title: "Opportunity Not Found" };
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.date,
+      images: post.featuredImage ? [post.featuredImage] : undefined,
+    },
+  };
+}
+
+export default async function OpportunityDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) notFound();
+
+  const related = getRelatedPosts(post, 3);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-4xl mx-auto">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 mb-6"
+        >
+          <Link href="/" className="hover:text-[#4C2A85] font-medium">
+            Home
+          </Link>
+          <span>/</span>
+          <Link
+            href={`/category/${post.categorySlug}`}
+            className="hover:text-[#4C2A85] font-medium"
+          >
+            {post.categoryName}
+          </Link>
+          <span>/</span>
+          <span className="text-[#252A34] font-medium truncate max-w-[240px] sm:max-w-md">
+            {post.title}
+          </span>
+        </nav>
+
+        <article className="bg-white rounded-2xl border border-[#E4E7EC] p-5 sm:p-8 lg:p-10 shadow-xs">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <Link
+              href={`/category/${post.categorySlug}`}
+              className="px-3 py-1 rounded-full text-xs font-bold bg-[#F7F5FA] text-[#4C2A85] hover:bg-[#ede8f5]"
+            >
+              {post.categoryName}
+            </Link>
+            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-500">
+              <Calendar className="w-4 h-4" />
+              {formatPostDate(post.date)}
+            </span>
+          </div>
+
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#301A55] leading-tight mb-6">
+            {post.title}
+          </h1>
+
+          {post.featuredImage && (
+            <div className="mb-8 overflow-hidden rounded-xl bg-[#F7F5FA]">
+              <img
+                src={post.featuredImage}
+                alt={post.title}
+                className="w-full max-h-[440px] object-cover"
+              />
+            </div>
+          )}
+
+          <AdUnit ezoicId={103} />
+
+          <div
+            className="prose-opportunity"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+
+          <AdUnit ezoicId={104} />
+
+          {post.tags.length > 0 && (
+            <div className="mt-8 pt-6 border-t border-[#E4E7EC] flex flex-wrap items-center gap-2">
+              <Tag className="w-4 h-4 text-[#4C2A85]" />
+              {post.tags.map((tag) => (
+                <Link
+                  key={tag}
+                  href={`/category/${post.categorySlug}?tag=${encodeURIComponent(
+                    tag
+                  )}`}
+                  className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#F7F5FA] text-[#4C2A85] hover:bg-[#ede8f5]"
+                >
+                  #{tag}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-8 pt-6 border-t border-[#E4E7EC] flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href={`/category/${post.categorySlug}`}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#4C2A85] hover:text-[#F05A47]"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to {post.categoryName}
+            </Link>
+            <Link
+              href="/disclaimer"
+              className="text-xs text-slate-500 hover:text-[#4C2A85] underline"
+            >
+              Application Safety &amp; Disclaimer
+            </Link>
+          </div>
+        </article>
+      </div>
+
+      {/* Related Opportunities */}
+      {related.length > 0 && (
+        <section className="mt-14">
+          <h2 className="text-2xl font-extrabold text-[#301A55] mb-6">
+            Related Opportunities
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {related.map((item) => (
+              <OpportunityCard key={item.slug} post={item} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
