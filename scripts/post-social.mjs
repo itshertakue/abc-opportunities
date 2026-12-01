@@ -81,10 +81,30 @@ async function postToFacebook(post, payload) {
 }
 
 async function postToInstagram(post, payload) {
-  const igUserId = process.env.IG_USER_ID;
   const accessToken =
     process.env.IG_ACCESS_TOKEN || process.env.FB_PAGE_ACCESS_TOKEN;
-  if (!igUserId || !accessToken || !payload.image) return;
+  if (!accessToken || !payload.image) return;
+
+  // Support both Instagram Login tokens (IG... -> graph.instagram.com)
+  // and Facebook Page tokens (EAA... -> graph.facebook.com)
+  const isIgLoginToken = accessToken.startsWith("IG");
+  const apiBase = isIgLoginToken
+    ? "https://graph.instagram.com/v22.0"
+    : "https://graph.facebook.com/v21.0";
+
+  let igUserId = process.env.IG_USER_ID;
+  if (!igUserId && isIgLoginToken) {
+    const meRes = await fetch(
+      `${apiBase}/me?fields=user_id,id&access_token=${encodeURIComponent(
+        accessToken
+      )}`
+    );
+    if (meRes.ok) {
+      const meData = await meRes.json();
+      igUserId = meData.user_id || meData.id;
+    }
+  }
+  if (!igUserId) return;
 
   // Step 1: Create media container
   const createParams = new URLSearchParams({
@@ -92,10 +112,10 @@ async function postToInstagram(post, payload) {
     caption: payload.caption,
     access_token: accessToken,
   });
-  const createRes = await fetch(
-    `https://graph.facebook.com/v21.0/${igUserId}/media`,
-    { method: "POST", body: createParams }
-  );
+  const createRes = await fetch(`${apiBase}/${igUserId}/media`, {
+    method: "POST",
+    body: createParams,
+  });
   if (!createRes.ok) {
     console.warn(`Instagram media failed (${createRes.status}): ${await createRes.text()}`);
     return;
@@ -111,10 +131,10 @@ async function postToInstagram(post, payload) {
     creation_id: creationId,
     access_token: accessToken,
   });
-  const pubRes = await fetch(
-    `https://graph.facebook.com/v21.0/${igUserId}/media_publish`,
-    { method: "POST", body: pubParams }
-  );
+  const pubRes = await fetch(`${apiBase}/${igUserId}/media_publish`, {
+    method: "POST",
+    body: pubParams,
+  });
   if (!pubRes.ok) {
     console.warn(`Instagram publish failed (${pubRes.status}): ${await pubRes.text()}`);
   } else {
@@ -333,8 +353,8 @@ async function main() {
   const hasAnyChannel = Boolean(
     (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) ||
       (process.env.FB_PAGE_ID && process.env.FB_PAGE_ACCESS_TOKEN) ||
-      (process.env.IG_USER_ID &&
-        (process.env.IG_ACCESS_TOKEN || process.env.FB_PAGE_ACCESS_TOKEN)) ||
+      (process.env.IG_ACCESS_TOKEN ||
+        (process.env.IG_USER_ID && process.env.FB_PAGE_ACCESS_TOKEN)) ||
       (process.env.THREADS_USER_ID && process.env.THREADS_ACCESS_TOKEN) ||
       process.env.DISCORD_WEBHOOK_URL ||
       (process.env.X_API_KEY &&
