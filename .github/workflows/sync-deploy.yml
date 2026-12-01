@@ -5,7 +5,14 @@ on:
   schedule:
     - cron: "*/30 * * * *"
 
-  # Also allow manual trigger from GitHub UI
+  # Rebuild and deploy automatically when Admin Dashboard updates posts.json
+  push:
+    branches:
+      - main
+    paths:
+      - "src/data/posts.json"
+
+  # Also allow manual trigger from GitHub UI or Admin Dashboard
   workflow_dispatch:
 
   # Also trigger instantly via webhook (from WordPress plugin or Zapier)
@@ -33,15 +40,17 @@ jobs:
           cache: "npm"
           cache-dependency-path: package-lock.json
 
-      # 3. Fetch new posts from ApplyNow.co.zw and update posts.json
+      # 3. Fetch new posts from ApplyNow.co.zw (skip when triggered by Admin Dashboard push)
       - name: Sync new posts for ABC Opportunities
         id: sync
+        if: github.event_name != 'push'
         run: node scripts/sync-posts.mjs
         env:
           APPLYNOW_API: "https://applynow.co.zw/wp-json/wp/v2"
 
       # 4. Commit updated posts.json back to repo (only if changed)
       - name: Commit updated posts.json
+        if: github.event_name != 'push'
         run: |
           git config user.name "ABC Opportunities Bot"
           git config user.email "sync@abcopportunities.com"
@@ -58,19 +67,20 @@ jobs:
 
       # 5. Install dependencies
       - name: Install dependencies
-        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch'
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         run: npm ci
 
       # 6. Build the static Next.js site
       - name: Build site
-        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch'
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         run: npm run build
         env:
           NEXT_PUBLIC_ADSENSE_CLIENT: ${{ secrets.ADSENSE_CLIENT }}
+          NEXT_PUBLIC_ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
 
       # 7. Deploy to Firebase Hosting
       - name: Deploy to Firebase Hosting
-        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch'
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

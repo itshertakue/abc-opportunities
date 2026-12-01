@@ -9,6 +9,7 @@ export const SITE_CONFIG = {
   adsenseClient:
     process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-1723560365315815",
   ezoicVerification: "09uTlN7Hvasi29o4eDOoqi0CaYMuZM",
+  allowedAdminEmail: process.env.NEXT_PUBLIC_ADMIN_EMAIL || "",
 };
 
 export interface NavSubItem {

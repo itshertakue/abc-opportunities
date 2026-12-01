@@ -54,6 +54,7 @@ git push -u origin main
 |---|---|
 | `FIREBASE_SERVICE_ACCOUNT` | Paste the entire contents of the JSON file you downloaded |
 | `ADSENSE_CLIENT` | `ca-pub-1723560365315815` |
+| `ADMIN_EMAIL` | *(Optional)* Your Firebase Auth admin email (e.g. `takundakondongwe@gmail.com`) to restrict `/admin` access to only that email |
 
 ### Step 5 – Enable GitHub Actions
 
