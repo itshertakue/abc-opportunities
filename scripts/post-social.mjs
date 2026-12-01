@@ -1,7 +1,7 @@
 // scripts/post-social.mjs
-// Automatically shares newly synced ABC Opportunities posts (with page link)
+// Automatically shares newly synced ABC Opportunities posts (image + link only)
 // to any configured social channel: Telegram, Facebook Page, Discord, X (Twitter),
-// or any Make.com / Zapier / Buffer webhook (SOCIAL_WEBHOOK_URL).
+// or Make.com / Zapier / Buffer webhook (SOCIAL_WEBHOOK_URL).
 
 import crypto from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -13,38 +13,34 @@ const NEW_POSTS_FILE = join(__dirname, ".new-posts.json");
 const SITE_URL = process.env.SITE_URL || "https://abcopportunities.com";
 const MAX_PER_RUN = 5;
 
-function buildPostMessage(post) {
+function buildPayload(post) {
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const catTag = `#${post.categoryName.replace(/[^a-zA-Z0-9]/g, "")}`;
-  const extraTags = (post.tags || [])
-    .slice(0, 3)
-    .map((t) => `#${t.replace(/[^a-zA-Z0-9]/g, "")}`)
-    .filter((t) => t.length > 1);
-  const hashtags = Array.from(
-    new Set([catTag, ...extraTags, "#ABCOpportunities"])
-  ).join(" ");
-
-  const text = `${post.title}\n\n${post.excerpt}\n\nApply / Details: ${url}\n\n${hashtags}`;
-  return { url, text, hashtags };
+  const caption = `${post.title}\n\n${url}`;
+  return {
+    url,
+    caption,
+    image: post.featuredImage || null,
+  };
 }
 
-async function postToTelegram(post, msg) {
+async function postToTelegram(post, payload) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return;
 
-  const res = await fetch(
-    `https://api.telegram.org/bot${botToken}/sendMessage`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: msg.text,
-        disable_web_page_preview: false,
-      }),
-    }
-  );
+  const endpoint = payload.image
+    ? `https://api.telegram.org/bot${botToken}/sendPhoto`
+    : `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+  const body = payload.image
+    ? { chat_id: chatId, photo: payload.image, caption: payload.caption }
+    : { chat_id: chatId, text: payload.caption };
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
   if (!res.ok) {
     console.warn(`Telegram failed (${res.status}): ${await res.text()}`);
   } else {
@@ -52,24 +48,31 @@ async function postToTelegram(post, msg) {
   }
 }
 
-async function postToFacebook(post, msg) {
+async function postToFacebook(post, payload) {
   const pageId = process.env.FB_PAGE_ID;
   const accessToken = process.env.FB_PAGE_ACCESS_TOKEN;
   if (!pageId || !accessToken) return;
 
-  const params = new URLSearchParams({
-    message: `${post.title}\n\n${post.excerpt}\n\n${msg.hashtags}`,
-    link: msg.url,
-    access_token: accessToken,
-  });
+  const endpoint = payload.image
+    ? `https://graph.facebook.com/v21.0/${pageId}/photos`
+    : `https://graph.facebook.com/v21.0/${pageId}/feed`;
 
-  const res = await fetch(
-    `https://graph.facebook.com/v21.0/${pageId}/feed`,
-    {
-      method: "POST",
-      body: params,
-    }
-  );
+  const params = payload.image
+    ? new URLSearchParams({
+        url: payload.image,
+        caption: payload.caption,
+        access_token: accessToken,
+      })
+    : new URLSearchParams({
+        message: post.title,
+        link: payload.url,
+        access_token: accessToken,
+      });
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    body: params,
+  });
   if (!res.ok) {
     console.warn(`Facebook failed (${res.status}): ${await res.text()}`);
   } else {
@@ -77,7 +80,7 @@ async function postToFacebook(post, msg) {
   }
 }
 
-async function postToDiscord(post, msg) {
+async function postToDiscord(post, payload) {
   const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
   if (!webhookUrl) return;
 
@@ -85,7 +88,14 @@ async function postToDiscord(post, msg) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      content: `**${post.title}**\n${post.excerpt}\n${msg.url}`,
+      content: payload.url,
+      embeds: [
+        {
+          title: post.title,
+          url: payload.url,
+          ...(payload.image ? { image: { url: payload.image } } : {}),
+        },
+      ],
     }),
   });
   if (!res.ok) {
@@ -102,7 +112,7 @@ function oauthPercentEncode(str) {
   );
 }
 
-async function postToX(post, msg) {
+async function postToX(post, payload) {
   const apiKey = process.env.X_API_KEY;
   const apiSecret = process.env.X_API_SECRET;
   const accessToken = process.env.X_ACCESS_TOKEN;
@@ -142,16 +152,12 @@ async function postToX(post, msg) {
       .map(([k, v]) => `${oauthPercentEncode(k)}="${oauthPercentEncode(v)}"`)
       .join(", ");
 
-  // Keep tweet within 280 chars (URL counts as 23 chars on X)
-  const maxTitleLen = 210;
+  const maxTitleLen = 230;
   const shortTitle =
     post.title.length > maxTitleLen
       ? post.title.slice(0, maxTitleLen - 1) + "…"
       : post.title;
-  const tweetText = `${shortTitle}\n\n${msg.url}\n\n${msg.hashtags}`.slice(
-    0,
-    279
-  );
+  const tweetText = `${shortTitle}\n\n${payload.url}`.slice(0, 279);
 
   const res = await fetch(endpoint, {
     method: "POST",
@@ -169,7 +175,7 @@ async function postToX(post, msg) {
   }
 }
 
-async function postToWebhook(post, msg) {
+async function postToWebhook(post, payload) {
   const webhookUrl = process.env.SOCIAL_WEBHOOK_URL;
   if (!webhookUrl) return;
 
@@ -178,13 +184,11 @@ async function postToWebhook(post, msg) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       title: post.title,
-      excerpt: post.excerpt,
-      url: msg.url,
+      url: payload.url,
+      image: payload.image,
+      caption: payload.caption,
       category: post.categoryName,
-      tags: post.tags,
-      image: post.featuredImage,
       date: post.date,
-      message: msg.text,
     }),
   });
   if (!res.ok) {
@@ -226,16 +230,16 @@ async function main() {
   }
 
   const batch = newPosts.slice(0, MAX_PER_RUN).reverse();
-  console.log(`Sharing ${batch.length} new post(s) to configured social channels...`);
+  console.log(`Sharing ${batch.length} new post(s) (image + link)...`);
 
   for (const post of batch) {
-    const msg = buildPostMessage(post);
+    const payload = buildPayload(post);
     await Promise.allSettled([
-      postToTelegram(post, msg),
-      postToFacebook(post, msg),
-      postToDiscord(post, msg),
-      postToX(post, msg),
-      postToWebhook(post, msg),
+      postToTelegram(post, payload),
+      postToFacebook(post, payload),
+      postToDiscord(post, payload),
+      postToX(post, payload),
+      postToWebhook(post, payload),
     ]);
   }
 }
