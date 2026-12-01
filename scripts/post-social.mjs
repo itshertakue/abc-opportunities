@@ -80,6 +80,92 @@ async function postToFacebook(post, payload) {
   }
 }
 
+async function postToInstagram(post, payload) {
+  const igUserId = process.env.IG_USER_ID;
+  const accessToken =
+    process.env.IG_ACCESS_TOKEN || process.env.FB_PAGE_ACCESS_TOKEN;
+  if (!igUserId || !accessToken || !payload.image) return;
+
+  // Step 1: Create media container
+  const createParams = new URLSearchParams({
+    image_url: payload.image,
+    caption: payload.caption,
+    access_token: accessToken,
+  });
+  const createRes = await fetch(
+    `https://graph.facebook.com/v21.0/${igUserId}/media`,
+    { method: "POST", body: createParams }
+  );
+  if (!createRes.ok) {
+    console.warn(`Instagram media failed (${createRes.status}): ${await createRes.text()}`);
+    return;
+  }
+  const { id: creationId } = await createRes.json();
+  if (!creationId) return;
+
+  // Brief pause for IG image processing
+  await new Promise((r) => setTimeout(r, 3000));
+
+  // Step 2: Publish container
+  const pubParams = new URLSearchParams({
+    creation_id: creationId,
+    access_token: accessToken,
+  });
+  const pubRes = await fetch(
+    `https://graph.facebook.com/v21.0/${igUserId}/media_publish`,
+    { method: "POST", body: pubParams }
+  );
+  if (!pubRes.ok) {
+    console.warn(`Instagram publish failed (${pubRes.status}): ${await pubRes.text()}`);
+  } else {
+    console.log(`  Instagram posted: ${post.slug}`);
+  }
+}
+
+async function postToThreads(post, payload) {
+  const threadsUserId = process.env.THREADS_USER_ID;
+  const accessToken = process.env.THREADS_ACCESS_TOKEN;
+  if (!threadsUserId || !accessToken) return;
+
+  // Step 1: Create Threads media container
+  const createParams = new URLSearchParams({
+    media_type: payload.image ? "IMAGE" : "TEXT",
+    text: payload.caption,
+    access_token: accessToken,
+  });
+  if (payload.image) {
+    createParams.set("image_url", payload.image);
+  }
+
+  const createRes = await fetch(
+    `https://graph.threads.net/v1.0/${threadsUserId}/threads`,
+    { method: "POST", body: createParams }
+  );
+  if (!createRes.ok) {
+    console.warn(`Threads create failed (${createRes.status}): ${await createRes.text()}`);
+    return;
+  }
+  const { id: creationId } = await createRes.json();
+  if (!creationId) return;
+
+  await new Promise((r) => setTimeout(r, 3000));
+
+  // Step 2: Publish Threads post
+  const pubParams = new URLSearchParams({
+    creation_id: creationId,
+    access_token: accessToken,
+  });
+  const pubRes = await fetch(
+    `https://graph.threads.net/v1.0/${threadsUserId}/threads_publish`,
+    { method: "POST", body: pubParams }
+  );
+  if (!pubRes.ok) {
+    console.warn(`Threads publish failed (${pubRes.status}): ${await pubRes.text()}`);
+  } else {
+    console.log(`  Threads posted: ${post.slug}`);
+  }
+}
+
 async function postToDiscord(post, payload) {
   const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
   if (!webhookUrl) return;
@@ -247,6 +333,9 @@ async function main() {
   const hasAnyChannel = Boolean(
     (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) ||
       (process.env.FB_PAGE_ID && process.env.FB_PAGE_ACCESS_TOKEN) ||
+      (process.env.IG_USER_ID &&
+        (process.env.IG_ACCESS_TOKEN || process.env.FB_PAGE_ACCESS_TOKEN)) ||
+      (process.env.THREADS_USER_ID && process.env.THREADS_ACCESS_TOKEN) ||
       process.env.DISCORD_WEBHOOK_URL ||
       (process.env.X_API_KEY &&
         process.env.X_API_SECRET &&
@@ -271,6 +360,8 @@ async function main() {
     await Promise.allSettled([
       postToTelegram(post, payload),
       postToFacebook(post, payload),
+      postToInstagram(post, payload),
+      postToThreads(post, payload),
       postToDiscord(post, payload),
       postToX(post, payload),
       postToWhatsAppChannel(post, payload),
