@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Disclaimer",
   description: `Important disclaimer and applicant safety notice for ${SITE_CONFIG.name}.`,
+  alternates: { canonical: "/disclaimer" },
 };
 
 export default function DisclaimerPage() {

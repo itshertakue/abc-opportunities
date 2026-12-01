@@ -5,6 +5,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Us",
   description: `Learn about ${SITE_CONFIG.name}, our mission, and how we curate global remote jobs, Zimbabwe vacancies, fellowships, and scholarships.`,
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

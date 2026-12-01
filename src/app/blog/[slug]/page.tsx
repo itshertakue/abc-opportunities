@@ -10,6 +10,12 @@ import {
   getPostBySlug,
   getRelatedPosts,
 } from "@/lib/posts";
+import {
+  buildArticleJsonLd,
+  buildPostDescription,
+  buildPostKeywords,
+} from "@/lib/seo";
+import { SITE_CONFIG } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -24,15 +30,33 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return { title: "Opportunity Not Found" };
 
+  const description = buildPostDescription(post);
+  const keywords = buildPostKeywords(post);
+  const canonicalUrl = `${SITE_CONFIG.url}/blog/${post.slug}`;
+  const ogImage = post.featuredImage || `${SITE_CONFIG.url}/icon-512.png`;
+
   return {
     title: post.title,
-    description: post.excerpt,
+    description,
+    keywords,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
-      description: post.excerpt,
+      description,
+      url: canonicalUrl,
       type: "article",
       publishedTime: post.date,
-      images: post.featuredImage ? [post.featuredImage] : undefined,
+      section: post.categoryName,
+      tags: post.tags,
+      images: [{ url: ogImage, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -47,9 +71,14 @@ export default async function OpportunityDetailPage({
   if (!post) notFound();
 
   const related = getRelatedPosts(post, 3);
+  const jsonLd = buildArticleJsonLd(post);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-4xl mx-auto">
         {/* Breadcrumb */}
         <nav

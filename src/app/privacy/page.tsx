@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `Privacy Policy for ${SITE_CONFIG.name} (${SITE_CONFIG.domain}), including cookie usage and Google AdSense advertising disclosures.`,
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

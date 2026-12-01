@@ -5,6 +5,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact & Post a Job",
   description: `Contact ${SITE_CONFIG.name} for feedback, corrections, partnerships, or to submit a job or scholarship listing.`,
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

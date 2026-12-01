@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Globe, GraduationCap, Sparkles } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
 import OpportunityCard from "@/components/OpportunityCard";
 import { getPostsByCategory } from "@/lib/posts";
+import { buildWebsiteJsonLd } from "@/lib/seo";
+import { SITE_CONFIG } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+  description: SITE_CONFIG.description,
+};
 
 const HOME_SECTIONS = [
   {
@@ -32,8 +42,14 @@ const HOME_SECTIONS = [
 ];
 
 export default function HomePage() {
+  const jsonLd = buildWebsiteJsonLd();
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero Banner */}
       <section className="bg-linear-to-br from-[#4C2A85] via-[#3d216e] to-[#301A55] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">

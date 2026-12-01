@@ -17,7 +17,8 @@ export default function CategoryFilterClient({
 }) {
   const searchParams = useSearchParams();
   const tagParam = searchParams.get("tag")?.toLowerCase() || "";
-  const [query, setQuery] = useState("");
+  const initialQuery = searchParams.get("q") || "";
+  const [query, setQuery] = useState(initialQuery);
 
   const filtered = useMemo(() => {
     return posts.filter((post) => {

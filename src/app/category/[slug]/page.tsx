@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import AdUnit from "@/components/AdUnit";
 import CategoryFilterClient from "@/components/CategoryFilterClient";
 import { getPostsByCategory } from "@/lib/posts";
-import { CATEGORIES } from "@/lib/site";
+import { buildCollectionJsonLd } from "@/lib/seo";
+import { CATEGORIES, SITE_CONFIG } from "@/lib/site";
 
 export function generateStaticParams() {
   return CATEGORIES.map((cat) => ({ slug: cat.slug }));
@@ -21,6 +22,15 @@ export async function generateMetadata({
   return {
     title: `${cat.name} Opportunities`,
     description: cat.description,
+    keywords: [cat.name, `${cat.name} jobs`, "opportunities", SITE_CONFIG.name],
+    alternates: {
+      canonical: `/category/${cat.slug}`,
+    },
+    openGraph: {
+      title: `${cat.name} Opportunities – ${SITE_CONFIG.name}`,
+      description: cat.description,
+      url: `${SITE_CONFIG.url}/category/${cat.slug}`,
+    },
   };
 }
 
@@ -34,9 +44,18 @@ export default async function CategoryPage({
   if (!cat) notFound();
 
   const posts = getPostsByCategory(slug);
+  const jsonLd = buildCollectionJsonLd(
+    `${cat.name} Opportunities`,
+    cat.description,
+    `/category/${cat.slug}`
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mb-8">
         <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#F7F5FA] text-[#4C2A85] mb-2">
           Category

@@ -20,6 +20,28 @@ export const metadata: Metadata = {
     template: `%s – ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  keywords: [
+    "ABC Opportunities",
+    "remote jobs",
+    "Zimbabwe jobs",
+    "fellowships",
+    "scholarships",
+    "internships",
+    "global opportunities",
+    "career advice",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -27,10 +49,30 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} – Global Jobs, Zimbabwe Vacancies, Fellowships & Scholarships`,
     description: SITE_CONFIG.description,
+    images: [
+      {
+        url: "/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: SITE_CONFIG.name,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} – Global Jobs, Zimbabwe Vacancies, Fellowships & Scholarships`,
+    description: SITE_CONFIG.description,
+    images: ["/icon-512.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

@@ -3,18 +3,38 @@ import type { Metadata } from "next";
 import AdUnit from "@/components/AdUnit";
 import CategoryFilterClient from "@/components/CategoryFilterClient";
 import { getAllPosts } from "@/lib/posts";
+import { buildCollectionJsonLd } from "@/lib/seo";
+import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "All Opportunities",
   description:
     "Browse the latest remote jobs, Zimbabwe vacancies, fellowships, internships, and scholarships.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    title: `All Opportunities – ${SITE_CONFIG.name}`,
+    description:
+      "Browse the latest remote jobs, Zimbabwe vacancies, fellowships, internships, and scholarships.",
+    url: `${SITE_CONFIG.url}/blog`,
+  },
 };
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
+  const jsonLd = buildCollectionJsonLd(
+    "All Opportunities",
+    "Browse the latest remote jobs, Zimbabwe vacancies, fellowships, internships, and scholarships.",
+    "/blog"
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mb-8">
         <h1 className="text-3xl font-extrabold text-[#301A55] tracking-tight">
           All Opportunities

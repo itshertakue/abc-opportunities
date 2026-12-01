@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: `Terms of Use governing access to ${SITE_CONFIG.name} (${SITE_CONFIG.domain}).`,
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

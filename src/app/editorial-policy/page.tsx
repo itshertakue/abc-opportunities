@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Editorial Policy",
   description: `How ${SITE_CONFIG.name} verifies, formats, and updates job, fellowship, and scholarship listings.`,
+  alternates: { canonical: "/editorial-policy" },
 };
 
 export default function EditorialPolicyPage() {
