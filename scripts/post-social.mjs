@@ -175,6 +175,39 @@ async function postToX(post, payload) {
   }
 }
 
+async function postToWhatsAppChannel(post, payload) {
+  const whapiToken = process.env.WHAPI_TOKEN;
+  const channelId = process.env.WHATSAPP_CHANNEL_ID;
+  if (!whapiToken || !channelId) return;
+
+  const to = channelId.endsWith("@newsletter")
+    ? channelId
+    : `${channelId}@newsletter`;
+
+  const endpoint = payload.image
+    ? "https://gate.whapi.cloud/messages/image"
+    : "https://gate.whapi.cloud/messages/text";
+
+  const body = payload.image
+    ? { to, media: payload.image, caption: payload.caption }
+    : { to, body: payload.caption };
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${whapiToken}`,
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    console.warn(`WhatsApp Channel failed (${res.status}): ${await res.text()}`);
+  } else {
+    console.log(`  WhatsApp Channel posted: ${post.slug}`);
+  }
+}
+
 async function postToWebhook(post, payload) {
   const webhookUrl = process.env.SOCIAL_WEBHOOK_URL;
   if (!webhookUrl) return;
@@ -219,6 +252,7 @@ async function main() {
         process.env.X_API_SECRET &&
         process.env.X_ACCESS_TOKEN &&
         process.env.X_ACCESS_SECRET) ||
+      (process.env.WHAPI_TOKEN && process.env.WHATSAPP_CHANNEL_ID) ||
       process.env.SOCIAL_WEBHOOK_URL
   );
 
@@ -239,6 +273,7 @@ async function main() {
       postToFacebook(post, payload),
       postToDiscord(post, payload),
       postToX(post, payload),
+      postToWhatsAppChannel(post, payload),
       postToWebhook(post, payload),
     ]);
   }
