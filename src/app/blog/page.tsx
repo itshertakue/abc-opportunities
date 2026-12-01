@@ -36,7 +36,7 @@ export default function BlogIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mb-8">
-        <h1 className="text-3xl font-extrabold text-[#301A55] tracking-tight">
+        <h1 className="text-3xl font-extrabold text-[#082F3A] tracking-tight">
           All Opportunities
         </h1>
         <p className="text-slate-600 mt-1">

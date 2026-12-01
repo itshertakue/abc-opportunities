@@ -1,34 +1,35 @@
 import Link from "next/link";
+import { Compass } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#301A55] text-white mt-16 border-t border-[#4C2A85]">
+    <footer className="bg-[#082F3A] text-white mt-16 border-t border-[#0F4C5C]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="space-y-3">
-            <Link href="/" className="inline-flex items-center gap-2">
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#F05A47] text-white font-extrabold">
-                A
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#D97706] text-white">
+                <Compass className="w-4 h-4" />
               </span>
               <span className="text-lg font-bold tracking-tight">
                 {SITE_CONFIG.name}
               </span>
             </Link>
-            <p className="text-sm text-purple-100/85 leading-relaxed">
-              Your trusted hub for verified global remote jobs, Zimbabwe
-              vacancies, fully funded fellowships, scholarships, and career
-              guidance.
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Connecting ambitious talent with verified global remote jobs,
+              Zimbabwe openings, funded fellowships, scholarships, and career
+              insights.
             </p>
           </div>
 
           {/* Explore */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#F05A47] mb-3">
-              Explore
+            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+              Opportunities
             </h3>
-            <ul className="space-y-2 text-sm text-purple-100/90">
+            <ul className="space-y-2 text-sm text-slate-300">
               <li>
                 <Link href="/category/remote" className="hover:text-white">
                   Global &amp; Remote Jobs
@@ -36,7 +37,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/category/fellowships" className="hover:text-white">
-                  Fellowships
+                  Fellowships &amp; Grants
                 </Link>
               </li>
               <li>
@@ -51,18 +52,18 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/blog" className="hover:text-white">
-                  All Opportunities
+                  Browse All Listings
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Information (AdSense-required pages) */}
+          {/* Information (AdSense/Ezoic trust pages) */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#F05A47] mb-3">
-              Information
+            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+              Company
             </h3>
-            <ul className="space-y-2 text-sm text-purple-100/90">
+            <ul className="space-y-2 text-sm text-slate-300">
               <li>
                 <Link href="/about" className="hover:text-white">
                   About Us
@@ -88,10 +89,10 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#F05A47] mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
               Legal &amp; Privacy
             </h3>
-            <ul className="space-y-2 text-sm text-purple-100/90">
+            <ul className="space-y-2 text-sm text-slate-300">
               <li>
                 <Link href="/privacy" className="hover:text-white">
                   Privacy Policy
@@ -114,7 +115,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-purple-100/75">
+        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>
             &copy; {new Date().getFullYear()} {SITE_CONFIG.name} (
             {SITE_CONFIG.domain}). All rights reserved.

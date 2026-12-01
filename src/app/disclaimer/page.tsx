@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="bg-white rounded-2xl border border-[#E4E7EC] p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed">
-        <h1 className="text-3xl font-extrabold text-[#301A55]">Disclaimer</h1>
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed">
+        <h1 className="text-3xl font-extrabold text-[#082F3A]">Disclaimer</h1>
         <p>
           {SITE_CONFIG.name} ({SITE_CONFIG.domain}) is an independent career and
           educational opportunity aggregator. Unless explicitly stated, we are

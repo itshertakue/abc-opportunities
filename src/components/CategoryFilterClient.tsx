@@ -44,7 +44,7 @@ export default function CategoryFilterClient({
   return (
     <div className="space-y-6">
       {/* Search + Category Filter Bar */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E4E7EC] space-y-4">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E2E8F0] space-y-4">
         <div className="relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -52,7 +52,7 @@ export default function CategoryFilterClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search jobs, fellowships, scholarships, or locations..."
-            className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-[#E4E7EC] focus:outline-none focus:border-[#4C2A85] bg-[#FBFAFC]"
+            className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-[#E2E8F0] focus:outline-none focus:border-[#0F4C5C] bg-[#F8FAFC]"
           />
           {query && (
             <button
@@ -71,8 +71,8 @@ export default function CategoryFilterClient({
             href="/blog"
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
               !activeCategory
-                ? "bg-[#4C2A85] text-white"
-                : "bg-[#F7F5FA] text-[#4C2A85] hover:bg-[#ede8f5]"
+                ? "bg-[#0F4C5C] text-white"
+                : "bg-teal-50 text-[#0F4C5C] hover:bg-teal-100"
             }`}
           >
             All
@@ -83,8 +83,8 @@ export default function CategoryFilterClient({
               href={`/category/${cat.slug}`}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 activeCategory === cat.slug
-                  ? "bg-[#4C2A85] text-white"
-                  : "bg-[#F7F5FA] text-[#4C2A85] hover:bg-[#ede8f5]"
+                  ? "bg-[#0F4C5C] text-white"
+                  : "bg-teal-50 text-[#0F4C5C] hover:bg-teal-100"
               }`}
             >
               {cat.name}
@@ -93,7 +93,7 @@ export default function CategoryFilterClient({
           {tagParam && (
             <Link
               href={activeCategory ? `/category/${activeCategory}` : "/blog"}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F05A47]/10 text-[#F05A47]"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-[#b45309]"
             >
               Tag: {tagParam}
               <X className="w-3 h-3" />
@@ -110,8 +110,8 @@ export default function CategoryFilterClient({
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-[#E4E7EC] p-10 text-center">
-          <p className="text-base font-semibold text-[#301A55] mb-1">
+        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-10 text-center">
+          <p className="text-base font-semibold text-[#082F3A] mb-1">
             No matching opportunities found
           </p>
           <p className="text-sm text-slate-600 mb-4">
@@ -119,7 +119,7 @@ export default function CategoryFilterClient({
           </p>
           <Link
             href="/blog"
-            className="inline-block px-4 py-2 rounded-lg bg-[#4C2A85] text-white text-sm font-semibold"
+            className="inline-block px-4 py-2 rounded-lg bg-[#0F4C5C] text-white text-sm font-semibold"
           >
             View All Opportunities
           </Link>

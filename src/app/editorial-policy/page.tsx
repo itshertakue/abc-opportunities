@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function EditorialPolicyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="bg-white rounded-2xl border border-[#E4E7EC] p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed">
-        <h1 className="text-3xl font-extrabold text-[#301A55]">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed">
+        <h1 className="text-3xl font-extrabold text-[#082F3A]">
           Editorial Policy
         </h1>
         <p>
@@ -19,7 +19,7 @@ export default function EditorialPolicyPage() {
           publishing to ensure every listing includes clear role summaries,
           eligibility criteria, deadlines, and official application links.
         </p>
-        <h2 className="text-xl font-bold text-[#301A55]">
+        <h2 className="text-xl font-bold text-[#082F3A]">
           Verification Standards
         </h2>
         <ul className="list-disc pl-6 space-y-2">
@@ -35,7 +35,7 @@ export default function EditorialPolicyPage() {
             Corrections or takedown requests can be sent to{" "}
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="text-[#4C2A85] font-semibold underline"
+              className="text-[#0F4C5C] font-semibold underline"
             >
               {SITE_CONFIG.email}
             </a>{" "}
