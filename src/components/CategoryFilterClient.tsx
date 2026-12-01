@@ -44,7 +44,7 @@ export default function CategoryFilterClient({
   return (
     <div className="space-y-6">
       {/* Search + Category Filter Bar */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E2E8F0] space-y-4">
+      <div className="bg-white dark:bg-[#0C1E26] p-4 sm:p-5 rounded-2xl border border-[#E2E8F0] dark:border-slate-800 space-y-4">
         <div className="relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -52,14 +52,14 @@ export default function CategoryFilterClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search jobs, fellowships, scholarships, or locations..."
-            className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-[#E2E8F0] focus:outline-none focus:border-[#0F4C5C] bg-[#F8FAFC]"
+            className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-[#E2E8F0] dark:border-slate-700 focus:outline-none focus:border-[#0F4C5C] dark:focus:border-teal-400 bg-[#F8FAFC] dark:bg-slate-900 dark:text-slate-100"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
             >
               <X className="w-4 h-4" />
             </button>
@@ -72,7 +72,7 @@ export default function CategoryFilterClient({
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
               !activeCategory
                 ? "bg-[#0F4C5C] text-white"
-                : "bg-teal-50 text-[#0F4C5C] hover:bg-teal-100"
+                : "bg-teal-50 dark:bg-slate-800 text-[#0F4C5C] dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-slate-700"
             }`}
           >
             All
@@ -84,7 +84,7 @@ export default function CategoryFilterClient({
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 activeCategory === cat.slug
                   ? "bg-[#0F4C5C] text-white"
-                  : "bg-teal-50 text-[#0F4C5C] hover:bg-teal-100"
+                  : "bg-teal-50 dark:bg-slate-800 text-[#0F4C5C] dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-slate-700"
               }`}
             >
               {cat.name}
@@ -93,7 +93,7 @@ export default function CategoryFilterClient({
           {tagParam && (
             <Link
               href={activeCategory ? `/category/${activeCategory}` : "/blog"}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-[#b45309]"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/60 text-[#b45309] dark:text-amber-300"
             >
               Tag: {tagParam}
               <X className="w-3 h-3" />
@@ -110,11 +110,11 @@ export default function CategoryFilterClient({
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-10 text-center">
-          <p className="text-base font-semibold text-[#082F3A] mb-1">
+        <div className="bg-white dark:bg-[#0C1E26] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-10 text-center">
+          <p className="text-base font-semibold text-[#082F3A] dark:text-white mb-1">
             No matching opportunities found
           </p>
-          <p className="text-sm text-slate-600 mb-4">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
             Try clearing your search filter or browsing all categories.
           </p>
           <Link

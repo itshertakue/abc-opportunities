@@ -57,13 +57,15 @@ export default async function CategoryPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mb-8">
-        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-[#0F4C5C] mb-2">
+        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 dark:bg-teal-950/70 text-[#0F4C5C] dark:text-teal-300 mb-2">
           Category
         </span>
-        <h1 className="text-3xl font-extrabold text-[#082F3A] tracking-tight">
+        <h1 className="text-3xl font-extrabold text-[#082F3A] dark:text-white tracking-tight">
           {cat.name} Opportunities
         </h1>
-        <p className="text-slate-600 mt-1 max-w-2xl">{cat.description}</p>
+        <p className="text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
+          {cat.description}
+        </p>
       </div>
 
       <AdUnit ezoicId={105} />

@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed">
-        <h1 className="text-3xl font-extrabold text-[#082F3A]">
+      <div className="bg-white dark:bg-[#0C1E26] rounded-2xl border border-[#E2E8F0] dark:border-slate-700 dark:border-slate-800 p-6 sm:p-10 space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h1 className="text-3xl font-extrabold text-[#082F3A] dark:text-white">
           Privacy Policy
         </h1>
         <p className="text-sm text-slate-500">
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
           using our website.
         </p>
 
-        <h2 className="text-xl font-bold text-[#082F3A]">
+        <h2 className="text-xl font-bold text-[#082F3A] dark:text-white">
           1. Information We Collect
         </h2>
         <p>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           timestamps to maintain site security and performance.
         </p>
 
-        <h2 className="text-xl font-bold text-[#082F3A]">
+        <h2 className="text-xl font-bold text-[#082F3A] dark:text-white">
           2. Cookies and Google AdSense
         </h2>
         <p>
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
           .
         </p>
 
-        <h2 className="text-xl font-bold text-[#082F3A]">
+        <h2 className="text-xl font-bold text-[#082F3A] dark:text-white">
           3. Third-Party Links
         </h2>
         <p>
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
           external websites.
         </p>
 
-        <h2 className="text-xl font-bold text-[#082F3A]">4. Contact</h2>
+        <h2 className="text-xl font-bold text-[#082F3A] dark:text-white">4. Contact</h2>
         <p>
           If you have any questions about this Privacy Policy, please contact us
           at{" "}

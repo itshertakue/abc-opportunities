@@ -36,10 +36,10 @@ export default function BlogIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mb-8">
-        <h1 className="text-3xl font-extrabold text-[#082F3A] tracking-tight">
+        <h1 className="text-3xl font-extrabold text-[#082F3A] dark:text-white tracking-tight">
           All Opportunities
         </h1>
-        <p className="text-slate-600 mt-1">
+        <p className="text-slate-600 dark:text-slate-400 mt-1">
           Search and filter {posts.length} newly posted jobs, fellowships, and
           scholarships.
         </p>

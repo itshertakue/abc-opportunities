@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --brand-primary: #0f4c5c;
@@ -12,6 +13,14 @@
   --surface-white: #ffffff;
 }
 
+.dark {
+  --text-main: #f1f5f9;
+  --border-subtle: #1e293b;
+  --surface-tint: #0f2933;
+  --page-bg: #071318;
+  --surface-white: #0c1e26;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -22,6 +31,7 @@ body {
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, sans-serif;
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Clean typography for article bodies */
@@ -29,6 +39,10 @@ body {
   color: #1e293b;
   line-height: 1.8;
   font-size: 1.03rem;
+}
+
+.dark .prose-opportunity {
+  color: #cbd5e1;
 }
 
 .prose-opportunity h2,
@@ -41,10 +55,20 @@ body {
   line-height: 1.3;
 }
 
+.dark .prose-opportunity h2,
+.dark .prose-opportunity h3,
+.dark .prose-opportunity h4 {
+  color: #f8fafc;
+}
+
 .prose-opportunity h2 {
   font-size: 1.45rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid #e2e8f0;
+}
+
+.dark .prose-opportunity h2 {
+  border-bottom-color: #1e293b;
 }
 
 .prose-opportunity h3 {
@@ -81,8 +105,16 @@ body {
   word-break: break-word;
 }
 
+.dark .prose-opportunity a {
+  color: #2dd4bf;
+}
+
 .prose-opportunity a:hover {
   color: #d97706;
+}
+
+.dark .prose-opportunity a:hover {
+  color: #fbbf24;
 }
 
 .prose-opportunity img {
@@ -98,4 +130,30 @@ body {
   padding: 0.9rem 1.2rem;
   border-radius: 0 0.5rem 0.5rem 0;
   margin: 1.25rem 0;
+}
+
+.dark .prose-opportunity blockquote {
+  background-color: #0f2933;
+  color: #e2e8f0;
+}
+
+.prose-opportunity table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-opportunity th,
+.prose-opportunity td {
+  border: 1px solid #e2e8f0;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.dark .prose-opportunity th,
+.dark .prose-opportunity td {
+  border-color: #1e293b;
 }

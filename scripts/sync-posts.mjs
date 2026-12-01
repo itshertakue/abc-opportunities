@@ -9,6 +9,7 @@ import { join, dirname } from "path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const POSTS_FILE = join(__dirname, "../src/data/posts.json");
+const NEW_POSTS_FILE = join(__dirname, ".new-posts.json");
 const API_BASE = process.env.APPLYNOW_API || "https://applynow.co.zw/wp-json/wp/v2";
 const MAX_POSTS = 1000;
 
@@ -122,11 +123,15 @@ async function main() {
   }
 
   if (newPosts.length === 0) {
+    writeFileSync(NEW_POSTS_FILE, "[]", "utf8");
     console.log("No new posts. Nothing to update.");
     return;
   }
 
   console.log(`\n${newPosts.length} new post(s) found.`);
+
+  // Save newly added posts for downstream social-media sharing
+  writeFileSync(NEW_POSTS_FILE, JSON.stringify(newPosts, null, 2), "utf8");
 
   // Merge, sort newest first, cap at MAX_POSTS
   const merged = [...newPosts, ...existing]

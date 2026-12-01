@@ -5,17 +5,15 @@ on:
   schedule:
     - cron: "*/30 * * * *"
 
-  # Rebuild and deploy automatically when Admin Dashboard updates posts.json
+  # Deploy immediately on push to main (and fetch any new posts unless it's an Admin edit)
   push:
     branches:
       - main
-    paths:
-      - "src/data/posts.json"
 
   # Also allow manual trigger from GitHub UI or Admin Dashboard
   workflow_dispatch:
 
-  # Also trigger instantly via webhook (from WordPress plugin or Zapier)
+  # Trigger instantly (0 min wait) when a post is published on applynow.co.zw
   repository_dispatch:
     types: [abc-new-post]
 
@@ -40,17 +38,17 @@ jobs:
           cache: "npm"
           cache-dependency-path: package-lock.json
 
-      # 3. Fetch new posts from ApplyNow.co.zw (skip when triggered by Admin Dashboard push)
+      # 3. Fetch new posts from ApplyNow.co.zw immediately (skip only on Admin Dashboard commits)
       - name: Sync new posts for ABC Opportunities
         id: sync
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'admin:')
         run: node scripts/sync-posts.mjs
         env:
           APPLYNOW_API: "https://applynow.co.zw/wp-json/wp/v2"
 
       # 4. Commit updated posts.json back to repo (only if changed)
       - name: Commit updated posts.json
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'admin:')
         run: |
           git config user.name "ABC Opportunities Bot"
           git config user.email "sync@abcopportunities.com"
@@ -67,24 +65,41 @@ jobs:
 
       # 5. Install dependencies
       - name: Install dependencies
-        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch' || github.event_name == 'push'
         run: npm ci
 
       # 6. Build the static Next.js site
       - name: Build site
-        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch' || github.event_name == 'push'
         run: npm run build
         env:
           NEXT_PUBLIC_ADSENSE_CLIENT: ${{ secrets.ADSENSE_CLIENT }}
           NEXT_PUBLIC_ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
 
-      # 7. Deploy to Firebase Hosting
+      # 7. Deploy to Firebase Hosting (public access, zero restrictions)
       - name: Deploy to Firebase Hosting
-        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: env.CHANGED == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch' || github.event_name == 'push'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: abcopportunities-3751a
           channelId: live
+
+      # 8. Auto-post newly synced listings (with live abcopportunities.com link) to Social Media
+      - name: Share new posts to Social Media
+        if: env.CHANGED == 'true'
+        run: node scripts/post-social.mjs
+        env:
+          SITE_URL: "https://abcopportunities.com"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}

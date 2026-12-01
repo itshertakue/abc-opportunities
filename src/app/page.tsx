@@ -162,24 +162,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14 sm:space-y-16">
         <AdUnit ezoicId={101} />
 
         {/* Section 1: Global & Remote (Editorial Split Layout) */}
         <section aria-labelledby="heading-remote">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[#E2E8F0]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[#E2E8F0] dark:border-slate-800">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-teal-50 text-[#0F4C5C]">
+              <div className="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/70 text-[#0F4C5C] dark:text-teal-300">
                 <Globe className="w-5 h-5" />
               </div>
               <div>
                 <h2
                   id="heading-remote"
-                  className="text-2xl font-extrabold text-[#082F3A] tracking-tight"
+                  className="text-xl sm:text-2xl font-extrabold text-[#082F3A] dark:text-white tracking-tight"
                 >
                   Global &amp; Remote Openings
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Work-from-anywhere roles, NGO consultancies &amp; paid remote
                   internships
                 </p>
@@ -187,7 +187,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/category/remote"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C5C] hover:text-[#D97706] shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C5C] dark:text-teal-300 hover:text-[#D97706] dark:hover:text-amber-400 shrink-0"
             >
               All Remote Jobs <ArrowRight className="w-4 h-4" />
             </Link>
@@ -209,19 +209,19 @@ export default function HomePage() {
 
         {/* Section 2: Fellowships & Grants */}
         <section aria-labelledby="heading-fellowships">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[#E2E8F0]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[#E2E8F0] dark:border-slate-800">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-50 text-[#D97706]">
+              <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-[#D97706] dark:text-amber-400">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
                 <h2
                   id="heading-fellowships"
-                  className="text-2xl font-extrabold text-[#082F3A] tracking-tight"
+                  className="text-xl sm:text-2xl font-extrabold text-[#082F3A] dark:text-white tracking-tight"
                 >
                   Funded Fellowships
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Research fellowships, international mobility &amp; leadership
                   grants
                 </p>
@@ -229,7 +229,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/category/fellowships"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C5C] hover:text-[#D97706] shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C5C] dark:text-teal-300 hover:text-[#D97706] dark:hover:text-amber-400 shrink-0"
             >
               All Fellowships <ArrowRight className="w-4 h-4" />
             </Link>
@@ -246,26 +246,26 @@ export default function HomePage() {
 
         {/* Section 3: Zimbabwe Job Board (2-column compact job rows) */}
         <section aria-labelledby="heading-zimbabwe">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[#E2E8F0]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[#E2E8F0] dark:border-slate-800">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-teal-50 text-[#0F4C5C]">
+              <div className="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/70 text-[#0F4C5C] dark:text-teal-300">
                 <Briefcase className="w-5 h-5" />
               </div>
               <div>
                 <h2
                   id="heading-zimbabwe"
-                  className="text-2xl font-extrabold text-[#082F3A] tracking-tight"
+                  className="text-xl sm:text-2xl font-extrabold text-[#082F3A] dark:text-white tracking-tight"
                 >
                   Zimbabwe Job Board
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Latest corporate, mining, NGO &amp; graduate trainee vacancies
                 </p>
               </div>
             </div>
             <Link
               href="/category/zimbabwe"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C5C] hover:text-[#D97706] shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C5C] dark:text-teal-300 hover:text-[#D97706] dark:hover:text-amber-400 shrink-0"
             >
               All Zimbabwe Jobs <ArrowRight className="w-4 h-4" />
             </Link>
@@ -281,21 +281,21 @@ export default function HomePage() {
         {/* Section 4: CareerHack & Scholarships Spotlight Band */}
         <section
           aria-labelledby="heading-careerhack"
-          className="rounded-3xl bg-[#F0FDFA] border border-teal-200/70 p-6 sm:p-8"
+          className="rounded-3xl bg-[#F0FDFA] dark:bg-[#0B222A] border border-teal-200/70 dark:border-teal-900/60 p-5 sm:p-8"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-teal-200/70">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-teal-200/70 dark:border-slate-800">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-white text-[#D97706] shadow-xs">
+              <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-[#D97706] dark:text-amber-400 shadow-xs">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
                 <h2
                   id="heading-careerhack"
-                  className="text-2xl font-extrabold text-[#082F3A] tracking-tight"
+                  className="text-xl sm:text-2xl font-extrabold text-[#082F3A] dark:text-white tracking-tight"
                 >
                   Scholarships &amp; CareerHack
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   University scholarships, competitions &amp; career growth
                   resources
                 </p>
@@ -303,7 +303,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/category/careerhack"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C5C] hover:text-[#D97706] shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C5C] dark:text-teal-300 hover:text-[#D97706] dark:hover:text-amber-400 shrink-0"
             >
               Explore CareerHack <ArrowUpRight className="w-4 h-4" />
             </Link>

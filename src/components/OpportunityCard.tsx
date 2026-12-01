@@ -11,11 +11,11 @@ export default function OpportunityCard({
 }) {
   if (variant === "row") {
     return (
-      <article className="group bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#0D9488]/60 p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex items-start gap-4">
+      <article className="group bg-white dark:bg-[#0C1E26] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 hover:border-[#0D9488]/60 dark:hover:border-teal-500/50 p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex items-start gap-3.5 sm:gap-4">
         {post.featuredImage ? (
           <Link
             href={`/blog/${post.slug}`}
-            className="hidden sm:block w-24 h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0"
           >
             <img
               src={post.featuredImage}
@@ -25,16 +25,16 @@ export default function OpportunityCard({
             />
           </Link>
         ) : (
-          <div className="hidden sm:flex w-24 h-24 rounded-xl bg-linear-to-br from-[#0F4C5C] to-[#0D9488] text-white items-center justify-center font-extrabold text-xl shrink-0">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-linear-to-br from-[#0F4C5C] to-[#0D9488] text-white flex items-center justify-center font-extrabold text-lg sm:text-xl shrink-0">
             {post.categoryName.slice(0, 2).toUpperCase()}
           </div>
         )}
 
         <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5">
             <Link
               href={`/category/${post.categorySlug}`}
-              className="font-bold text-[#0F4C5C] bg-teal-50 px-2.5 py-0.5 rounded-full hover:bg-teal-100"
+              className="font-bold text-[#0F4C5C] dark:text-teal-300 bg-teal-50 dark:bg-teal-950/70 px-2.5 py-0.5 rounded-full hover:bg-teal-100 dark:hover:bg-teal-900"
             >
               {post.categoryName}
             </Link>
@@ -44,12 +44,12 @@ export default function OpportunityCard({
             </span>
           </div>
 
-          <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#0F4C5C] leading-snug mb-1.5 line-clamp-2">
+          <h3 className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-[#0F4C5C] dark:group-hover:text-teal-300 leading-snug mb-1.5 line-clamp-2">
             <Link href={`/blog/${post.slug}`}>{post.title}</Link>
           </h3>
 
           {post.excerpt && (
-            <p className="text-xs sm:text-sm text-slate-600 line-clamp-2">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
               {post.excerpt}
             </p>
           )}
@@ -58,7 +58,7 @@ export default function OpportunityCard({
         <Link
           href={`/blog/${post.slug}`}
           aria-label={`Read ${post.title}`}
-          className="p-2 rounded-xl bg-slate-50 group-hover:bg-[#0F4C5C] text-slate-500 group-hover:text-white transition-colors shrink-0 self-center"
+          className="hidden sm:inline-flex p-2 rounded-xl bg-slate-50 dark:bg-slate-800 group-hover:bg-[#0F4C5C] text-slate-500 dark:text-slate-300 group-hover:text-white transition-colors shrink-0 self-center"
         >
           <ArrowUpRight className="w-4 h-4" />
         </Link>
@@ -67,12 +67,12 @@ export default function OpportunityCard({
   }
 
   return (
-    <article className="group bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#0D9488]/60 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col overflow-hidden">
+    <article className="group bg-white dark:bg-[#0C1E26] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 hover:border-[#0D9488]/60 dark:hover:border-teal-500/50 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col overflow-hidden w-full">
       <div className="relative">
         {post.featuredImage ? (
           <Link
             href={`/blog/${post.slug}`}
-            className="block aspect-16/9 w-full overflow-hidden bg-slate-100"
+            className="block aspect-16/9 w-full overflow-hidden bg-slate-100 dark:bg-slate-800"
           >
             <img
               src={post.featuredImage}
@@ -100,32 +100,32 @@ export default function OpportunityCard({
         </Link>
       </div>
 
-      <div className="p-5 flex-1 flex flex-col">
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
-          <Calendar className="w-3.5 h-3.5 text-[#0D9488]" />
+      <div className="p-4 sm:p-5 flex-1 flex flex-col">
+        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-2">
+          <Calendar className="w-3.5 h-3.5 text-[#0D9488] dark:text-teal-400" />
           <span>{formatPostDate(post.date)}</span>
         </div>
 
-        <h3 className="text-base sm:text-[17px] font-bold text-[#0F172A] group-hover:text-[#0F4C5C] leading-snug mb-2 line-clamp-3">
+        <h3 className="text-base sm:text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-[#0F4C5C] dark:group-hover:text-teal-300 leading-snug mb-2 line-clamp-3">
           <Link href={`/blog/${post.slug}`}>{post.title}</Link>
         </h3>
 
         {post.excerpt && (
-          <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 mb-4 flex-1">
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 mb-4 flex-1">
             {post.excerpt}
           </p>
         )}
 
-        <div className="pt-3 border-t border-slate-100 mt-auto flex items-center justify-between">
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 mt-auto flex items-center justify-between">
           <Link
             href={`/blog/${post.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-bold text-[#0F4C5C] group-hover:text-[#D97706] transition-colors"
+            className="inline-flex items-center gap-1 text-sm font-bold text-[#0F4C5C] dark:text-teal-300 group-hover:text-[#D97706] dark:group-hover:text-amber-400 transition-colors"
           >
             Read &amp; Apply
             <ArrowUpRight className="w-4 h-4" />
           </Link>
           {post.tags[0] && (
-            <span className="text-[11px] font-medium text-slate-400 truncate max-w-[110px]">
+            <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 truncate max-w-[110px]">
               #{post.tags[0]}
             </span>
           )}

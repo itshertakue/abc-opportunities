@@ -26,6 +26,7 @@
 /.firebase/
 sync.log
 *firebase-adminsdk*.json
+scripts/.new-posts.json
 
 # debug
 npm-debug.log*

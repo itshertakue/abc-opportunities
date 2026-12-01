@@ -83,44 +83,47 @@ export default async function OpportunityDetailPage({
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6"
         >
-          <Link href="/" className="hover:text-[#0F4C5C] font-medium">
+          <Link
+            href="/"
+            className="hover:text-[#0F4C5C] dark:hover:text-teal-300 font-medium"
+          >
             Home
           </Link>
           <span>/</span>
           <Link
             href={`/category/${post.categorySlug}`}
-            className="hover:text-[#0F4C5C] font-medium"
+            className="hover:text-[#0F4C5C] dark:hover:text-teal-300 font-medium"
           >
             {post.categoryName}
           </Link>
           <span>/</span>
-          <span className="text-[#0F172A] font-medium truncate max-w-[240px] sm:max-w-md">
+          <span className="text-[#0F172A] dark:text-slate-200 font-medium truncate max-w-[240px] sm:max-w-md">
             {post.title}
           </span>
         </nav>
 
-        <article className="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-8 lg:p-10 shadow-xs">
+        <article className="bg-white dark:bg-[#0C1E26] rounded-2xl border border-[#E2E8F0] dark:border-slate-800 p-5 sm:p-8 lg:p-10 shadow-xs">
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <Link
               href={`/category/${post.categorySlug}`}
-              className="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-[#0F4C5C] hover:bg-teal-100"
+              className="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 dark:bg-teal-950/70 text-[#0F4C5C] dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900"
             >
               {post.categoryName}
             </Link>
-            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-500">
-              <Calendar className="w-4 h-4 text-[#0D9488]" />
+            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <Calendar className="w-4 h-4 text-[#0D9488] dark:text-teal-400" />
               {formatPostDate(post.date)}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#082F3A] leading-tight mb-6">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#082F3A] dark:text-white leading-tight mb-6">
             {post.title}
           </h1>
 
           {post.featuredImage && (
-            <div className="mb-8 overflow-hidden rounded-xl bg-slate-100">
+            <div className="mb-8 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
               <img
                 src={post.featuredImage}
                 alt={post.title}
@@ -139,15 +142,15 @@ export default async function OpportunityDetailPage({
           <AdUnit ezoicId={104} />
 
           {post.tags.length > 0 && (
-            <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-wrap items-center gap-2">
-              <Tag className="w-4 h-4 text-[#0F4C5C]" />
+            <div className="mt-8 pt-6 border-t border-[#E2E8F0] dark:border-slate-800 flex flex-wrap items-center gap-2">
+              <Tag className="w-4 h-4 text-[#0F4C5C] dark:text-teal-300" />
               {post.tags.map((tag) => (
                 <Link
                   key={tag}
                   href={`/category/${post.categorySlug}?tag=${encodeURIComponent(
                     tag
                   )}`}
-                  className="px-2.5 py-1 rounded-md text-xs font-medium bg-teal-50 text-[#0F4C5C] hover:bg-teal-100"
+                  className="px-2.5 py-1 rounded-md text-xs font-medium bg-teal-50 dark:bg-slate-800 text-[#0F4C5C] dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-slate-700"
                 >
                   #{tag}
                 </Link>
@@ -155,17 +158,17 @@ export default async function OpportunityDetailPage({
             </div>
           )}
 
-          <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-8 pt-6 border-t border-[#E2E8F0] dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
             <Link
               href={`/category/${post.categorySlug}`}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F4C5C] hover:text-[#D97706]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F4C5C] dark:text-teal-300 hover:text-[#D97706] dark:hover:text-amber-400"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to {post.categoryName}
             </Link>
             <Link
               href="/disclaimer"
-              className="text-xs text-slate-500 hover:text-[#0F4C5C] underline"
+              className="text-xs text-slate-500 dark:text-slate-400 hover:text-[#0F4C5C] dark:hover:text-teal-300 underline"
             >
               Application Safety &amp; Disclaimer
             </Link>
@@ -176,7 +179,7 @@ export default async function OpportunityDetailPage({
       {/* Related Opportunities */}
       {related.length > 0 && (
         <section className="mt-14">
-          <h2 className="text-2xl font-extrabold text-[#082F3A] mb-6">
+          <h2 className="text-2xl font-extrabold text-[#082F3A] dark:text-white mb-6">
             Related Opportunities
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

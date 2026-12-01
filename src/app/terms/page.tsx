@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed">
-        <h1 className="text-3xl font-extrabold text-[#082F3A]">Terms of Use</h1>
+      <div className="bg-white dark:bg-[#0C1E26] rounded-2xl border border-[#E2E8F0] dark:border-slate-700 dark:border-slate-800 p-6 sm:p-10 space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h1 className="text-3xl font-extrabold text-[#082F3A] dark:text-white">Terms of Use</h1>
         <p className="text-sm text-slate-500">
           Last updated: December 1, 2026
         </p>
@@ -21,7 +21,7 @@ export default function TermsPage() {
           agree to be bound by these Terms of Use and our Privacy Policy.
         </p>
 
-        <h2 className="text-xl font-bold text-[#082F3A]">
+        <h2 className="text-xl font-bold text-[#082F3A] dark:text-white">
           1. Informational Purpose
         </h2>
         <p>
@@ -30,7 +30,7 @@ export default function TermsPage() {
           availability, accuracy, or outcome of any listed opportunity.
         </p>
 
-        <h2 className="text-xl font-bold text-[#082F3A]">
+        <h2 className="text-xl font-bold text-[#082F3A] dark:text-white">
           2. Intellectual Property
         </h2>
         <p>
@@ -39,7 +39,7 @@ export default function TermsPage() {
           logos, and trademarks remain the property of their respective owners.
         </p>
 
-        <h2 className="text-xl font-bold text-[#082F3A]">
+        <h2 className="text-xl font-bold text-[#082F3A] dark:text-white">
           3. Limitation of Liability
         </h2>
         <p>
