@@ -156,6 +156,14 @@ export default function AdminDashboard() {
   // Listen to Firebase Auth state & restore GitHub config
   useEffect(() => {
     const auth = getFirebaseAuth();
+    if (!auth) {
+      setLoginError(
+        "Firebase API key is not configured. Add FIREBASE_API_KEY to GitHub Secrets (or NEXT_PUBLIC_FIREBASE_API_KEY in .env.local)."
+      );
+      setAuthChecking(false);
+      return;
+    }
+
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       if (
         firebaseUser &&
@@ -210,9 +218,13 @@ export default function AdminDashboard() {
   async function handleEmailLogin(e: React.FormEvent) {
     e.preventDefault();
     setLoginError(null);
+    const auth = getFirebaseAuth();
+    if (!auth) {
+      setLoginError("Firebase API key is not configured.");
+      return;
+    }
     setBusy(true);
     try {
-      const auth = getFirebaseAuth();
       await signInWithEmailAndPassword(auth, email.trim(), password);
       setPassword("");
     } catch (err) {
@@ -224,9 +236,13 @@ export default function AdminDashboard() {
 
   async function handleGoogleLogin() {
     setLoginError(null);
+    const auth = getFirebaseAuth();
+    if (!auth) {
+      setLoginError("Firebase API key is not configured.");
+      return;
+    }
     setBusy(true);
     try {
-      const auth = getFirebaseAuth();
       const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
     } catch (err) {
@@ -239,7 +255,7 @@ export default function AdminDashboard() {
   async function handleLogout() {
     try {
       const auth = getFirebaseAuth();
-      await signOut(auth);
+      if (auth) await signOut(auth);
       sessionStorage.removeItem(STORAGE_KEY);
     } catch {
       // Ignore signout errors

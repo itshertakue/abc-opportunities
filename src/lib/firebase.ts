@@ -1,10 +1,8 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { Auth, getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey:
-    process.env.NEXT_PUBLIC_FIREBASE_API_KEY ||
-    "AIzaSyDFeqM1v9KlYZ7_6zzA4kB8GEyJrk7U4eE",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "",
   authDomain:
     process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ||
     "abcopportunities-3751a.firebaseapp.com",
@@ -22,7 +20,10 @@ const firebaseConfig = {
     process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-2KSYFFC404",
 };
 
-export function getFirebaseAuth() {
+export function getFirebaseAuth(): Auth | null {
+  if (!firebaseConfig.apiKey) {
+    return null;
+  }
   const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
   return getAuth(app);
 }

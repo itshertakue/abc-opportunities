@@ -25,6 +25,7 @@
 *.pem
 /.firebase/
 sync.log
+*firebase-adminsdk*.json
 
 # debug
 npm-debug.log*

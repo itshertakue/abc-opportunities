@@ -53,6 +53,7 @@ git push -u origin main
 | Secret Name | Value |
 |---|---|
 | `FIREBASE_SERVICE_ACCOUNT` | Paste the entire contents of the JSON file you downloaded |
+| `FIREBASE_API_KEY` | Your Firebase Web API Key (Project Settings → General → Web API Key) |
 | `ADSENSE_CLIENT` | `ca-pub-1723560365315815` |
 | `ADMIN_EMAIL` | *(Optional)* Your Firebase Auth admin email (e.g. `takundakondongwe@gmail.com`) to restrict `/admin` access to only that email |
 
